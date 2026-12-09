@@ -14,6 +14,7 @@ const teaserAndTextConfigurator: vuejs.ComponentOption = {
     template: `<div class="cc-image-teaser-configurator {{ classes }} | {{ mix }}" {{ attributes }}>
         <section class="cc-image-teaser-configurator__section">
             <h3 class="cc-image-teaser-configurator__subtitle">Teaser Width</h3>
+            <p class="cc-image-teaser-configurator__section-error" v-if="configuration.scenario.teaserWidth.error">{{configuration.scenario.teaserWidth.error}}</p>
             <div class="cc-image-teaser-configurator__scenario-options">
                 <div
                     :class="{
@@ -36,6 +37,7 @@ const teaserAndTextConfigurator: vuejs.ComponentOption = {
         </section>
         <section class="cc-image-teaser-configurator__section">
             <h3 class="cc-image-teaser-configurator__subtitle">Mobile Order</h3>
+            <p class="cc-image-teaser-configurator__section-error" v-if="configuration.scenario.mobileLayout.error">{{configuration.scenario.mobileLayout.error}}</p>
             <div class="cc-image-teaser-configurator__scenario-options">
                 <div
                     :class="{
@@ -162,7 +164,12 @@ const teaserAndTextConfigurator: vuejs.ComponentOption = {
     },
     methods: {
         _validateOptionsSet(): void {
-            return;
+            for (const scenario of ['teaserWidth', 'mobileLayout']) {
+                if (!this.configuration.scenario[scenario].id) {
+                    this.configuration.scenario[scenario] = { error: 'Please choose one of available options' };
+                    this.configuration.isError = true;
+                }
+            }
         },
     },
 };
