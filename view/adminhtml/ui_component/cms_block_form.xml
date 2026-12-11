@@ -26,13 +26,4 @@
             </argument>
         </field>
     </fieldset>
-    <fieldset name="general">
-        <field name="content" formElement="wysiwyg">
-            <settings>
-                <validation>
-                    <rule name="required-entry" xsi:type="boolean">false</rule>
-                </validation>
-            </settings>
-        </field>
-    </fieldset>
 </form>
